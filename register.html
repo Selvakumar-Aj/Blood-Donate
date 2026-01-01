@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - Smart Blood Donation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+body{min-height:100vh;background:url("background.png") no-repeat center center;background-size:cover;display:flex;justify-content:center;align-items:center;color:#333;}
+.register-card{background:rgba(255,255,255,0.9);padding:50px 40px;border-radius:35px;box-shadow:0 15px 30px rgba(0,0,0,0.1);width:100%;max-width:500px;text-align:center;}
+.register-card h2{color:#d90429;margin-bottom:25px;font-size:2rem;}
+.register-card input{width:100%;padding:15px;margin:10px 0;border-radius:30px;border:1px solid #ccc;font-size:1rem;}
+.register-card button{width:100%;padding:15px;margin-top:20px;border:none;border-radius:30px;background:linear-gradient(90deg,#ff416c,#ff4b2b);color:white;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;}
+.register-card button:hover{transform:scale(1.05);opacity:0.9;}
+</style>
+</head>
+<body>
+<div class="register-card">
+<h2>Create Account</h2>
+<form id="registerForm">
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<button type="submit">Register</button>
+</form>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    // Check if email already exists
+    if(users.find(u => u.email === email)){
+        alert("Email already registered! Please login.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    // Save new user
+    const newUser = {email: email, password: password};
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    // Success message
+    alert("Registration successful! Redirecting to login page...");
+    window.location.href = "login.html";
+});
+</script>
+</body>
+</html>

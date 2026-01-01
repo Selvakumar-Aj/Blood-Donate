@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Greeting - Smart Blood Donation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+body{min-height:100vh;background:url("background.png") no-repeat center center;background-size:cover;display:flex;justify-content:center;align-items:center;color:#333;}
+.card{background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);padding:50px 40px;border-radius:35px;box-shadow:0 15px 30px rgba(0,0,0,0.1);text-align:center;width:90%;max-width:600px;}
+.card h2{color:#d90429;margin-bottom:20px;}
+.card p{font-size:1.2rem;color:#555;margin-bottom:25px;}
+.card button{padding:15px 50px;border:none;border-radius:30px;background:linear-gradient(90deg,#ff416c,#ff4b2b);color:white;font-weight:600;cursor:pointer;}
+.card button:hover{opacity:0.9;transform:scale(1.05);}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Welcome!</h2>
+<p>Thank you for registering as a donor. Your contribution can save lives.</p>
+<button onclick="location.href='search.html'">View Registered Donors</button>
+</div>
+</body>
+</html>

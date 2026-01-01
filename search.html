@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search Donors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+body{min-height:100vh;background:url("background.png") no-repeat center center;background-size:cover;color:#333;padding:20px;}
+.container{max-width:1000px;margin:0 auto;}
+h2{color:#d90429;text-align:center;margin:20px 0;}
+.search-box{margin-bottom:20px;text-align:center;}
+.search-box input{padding:12px;width:200px;border-radius:20px;border:1px solid #ccc;font-size:1rem;}
+.card{background:rgba(255,255,255,0.9);padding:20px;margin-bottom:15px;border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+.card strong{color:#d90429;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Available Donors</h2>
+<div class="search-box">
+<input type="text" id="searchBlood" placeholder="Search by Blood Group">
+</div>
+<div id="donorList"></div>
+</div>
+
+<script>
+function displayDonors(filter=''){
+    const donorList = document.getElementById('donorList');
+    donorList.innerHTML = '';
+    let donors = JSON.parse(localStorage.getItem('donors')) || [];
+
+    if(filter){
+        donors = donors.filter(d => d.blood.toLowerCase().includes(filter.toLowerCase()));
+    }
+
+    if(donors.length === 0){
+        donorList.innerHTML = "<p>No donors found.</p>";
+        return;
+    }
+
+    donors.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+        <strong>Name:</strong> ${d.name}<br>
+        <strong>Age:</strong> ${d.age}<br>
+        <strong>DOB:</strong> ${d.dob}<br>
+        <strong>Mobile:</strong> ${d.mobile}<br>
+        <strong>City:</strong> ${d.city}<br>
+        <strong>Blood Group:</strong> ${d.blood}<br>
+        <strong>Medical:</strong> ${d.medical || 'None'}
+        `;
+        donorList.appendChild(div);
+    });
+}
+
+document.getElementById('searchBlood').addEventListener('input', function(){
+    displayDonors(this.value);
+});
+
+// Initial load
+displayDonors();
+</script>
+</body>
+</html>

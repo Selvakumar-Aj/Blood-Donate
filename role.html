@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Select Role</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+body{min-height:100vh;background:url("background.png") no-repeat center center;background-size:cover;display:flex;justify-content:center;align-items:center;color:#333;}
+.card{background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);padding:50px 40px;border-radius:35px;box-shadow:0 15px 30px rgba(0,0,0,0.1);text-align:center;}
+.card h2{color:#d90429;margin-bottom:25px;font-size:2rem;}
+.card button{padding:15px 50px;margin:15px;border:none;border-radius:30px;background:linear-gradient(90deg,#ff416c,#ff4b2b);color:white;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;}
+.card button:hover{transform:scale(1.05);opacity:0.9;}
+.card p{margin-top:10px;color:#555;font-size:1rem;}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Select Your Role</h2>
+<p>Choose whether you want to register as a donor or search for donors.</p>
+<button onclick="location.href='donor.html'">Donor</button>
+<button onclick="location.href='search.html'">Search Donor</button>
+</div>
+</body>
+</html>

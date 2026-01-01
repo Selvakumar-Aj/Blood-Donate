@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Donor Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+body{min-height:100vh;background:url("background.png") no-repeat center center;background-size:cover;display:flex;justify-content:center;align-items:center;color:#333;}
+.card{background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);padding:50px 40px;border-radius:35px;box-shadow:0 15px 30px rgba(0,0,0,0.1);width:100%;max-width:500px;text-align:center;}
+.card h2{color:#d90429;margin-bottom:25px;}
+.card input, .card select, .card textarea{width:100%;padding:15px;margin:10px 0;border-radius:30px;border:1px solid #ccc;font-size:1rem;}
+.card button{width:100%;padding:15px;border:none;border-radius:30px;background:linear-gradient(90deg,#ff416c,#ff4b2b);color:white;font-weight:600;cursor:pointer;}
+.card button:hover{transform:scale(1.05);opacity:0.9;}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Donor Details</h2>
+<form id="donorForm">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="number" id="age" placeholder="Age" required>
+<input type="date" id="dob" placeholder="Date of Birth" required>
+<input type="text" id="mobile" placeholder="Mobile Number" required>
+<input type="text" id="city" placeholder="City" required>
+<select id="blood" required>
+<option value="">Select Blood Group</option>
+<option>A+</option><option>A-</option>
+<option>B+</option><option>B-</option>
+<option>O+</option><option>O-</option>
+<option>AB+</option><option>AB-</option>
+</select>
+<textarea id="medical" placeholder="Any medical illness (optional)" rows="3"></textarea>
+<button onclick="location.href='greeting.html'">Register details</button>
+</form>
+</div>
+
+<script>
+document.getElementById('donorForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    
+    // Get current user from localStorage
+    let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if(!currentUser){ alert("No user logged in!"); window.location.href="login.html"; return; }
+
+    // Collect donor details
+    const donorDetails = {
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        dob: document.getElementById('dob').value,
+        mobile: document.getElementById('mobile').value,
+        city: document.getElementById('city').value,
+        blood: document.getElementById('blood').value,
+        medical: document.getElementById('medical').value,
+        email: currentUser.email
+    };
+
+    // Save donor to "donors" list in localStorage
+    let donors = JSON.parse(localStorage.getItem('donors')) || [];
+    donors.push(donorDetails);
+    localStorage.setItem('donors', JSON.stringify(donors));
+
+    // Update current user with donor details (optional)
+    currentUser.donorDetails = donorDetails;
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+    // Success message
+    alert("Donor details submitted successfully!");
+
+    // Redirect to greeting page
+    window.location.href = "greeting.html";
+});
+</script>
+</body>
+</html>

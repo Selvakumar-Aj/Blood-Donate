@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - Smart Blood Donation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+body{min-height:100vh;background:url("background.png") no-repeat center center;background-size:cover;display:flex;justify-content:center;align-items:center;color:#333;}
+.login-card{background:rgba(255,255,255,0.9);padding:50px 40px;border-radius:35px;box-shadow:0 15px 30px rgba(0,0,0,0.1);width:100%;max-width:500px;text-align:center;}
+.login-card h2{color:#d90429;margin-bottom:25px;font-size:2rem;}
+.login-card input{width:100%;padding:15px;margin:10px 0;border-radius:30px;border:1px solid #ccc;font-size:1rem;}
+.login-card button{width:100%;padding:15px;margin-top:20px;border:none;border-radius:30px;background:linear-gradient(90deg,#ff416c,#ff4b2b);color:white;font-size:1rem;font-weight:600;cursor:pointer;}
+.login-card button:hover{transform:scale(1.05);opacity:0.9;}
+</style>
+</head>
+<body>
+<div class="login-card">
+<h2>Login</h2>
+<form id="loginForm">
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<button onclick="location.href='role.html'">Login</button>
+</form>
+<p>New user? <a href="register.html">Register here</a></p>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit',function(e){
+e.preventDefault();
+let users=JSON.parse(localStorage.getItem('users'))||[];
+const email=document.getElementById('email').value;
+const password=document.getElementById('password').value;
+const user=users.find(u=>u.email===email && u.password===password);
+if(!user){alert("Invalid credentials!"); return;}
+localStorage.setItem('currentUser',JSON.stringify(user));
+window.location.href="role.html";
+});
+</script>
+</body>
+</html>
